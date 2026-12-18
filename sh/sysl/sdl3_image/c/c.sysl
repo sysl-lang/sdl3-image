@@ -24,13 +24,13 @@ import sh.sysl.sdl3.c.{Renderer, Surface, Texture}
 
 extern "IMG_Version" version() -> i32
 
-extern "IMG_Load" load(file: *u8) -> *Surface
-extern "IMG_LoadTexture" load_texture(renderer: *Renderer, file: *u8) -> *Texture
+extern "IMG_Load" load(file: *const u8) -> *Surface
+extern "IMG_LoadTexture" load_texture(renderer: *Renderer, file: *const u8) -> *Texture
 extern "IMG_GetClipboardImage" get_clipboard_image() -> *Surface
 
-extern "IMG_Save" save(surface: *Surface, file: *u8) -> bool
-extern "IMG_SavePNG" save_png(surface: *Surface, file: *u8) -> bool
-extern "IMG_SaveJPG" save_jpg(surface: *Surface, file: *u8, quality: i32) -> bool
-extern "IMG_SaveBMP" save_bmp(surface: *Surface, file: *u8) -> bool
-extern "IMG_SaveGIF" save_gif(surface: *Surface, file: *u8) -> bool
-extern "IMG_SaveTGA" save_tga(surface: *Surface, file: *u8, rle: bool) -> bool
+extern "IMG_Save" save(surface: *Surface, file: *const u8) -> bool
+extern "IMG_SavePNG" save_png(surface: *Surface, file: *const u8) -> bool
+extern "IMG_SaveJPG" save_jpg(surface: *Surface, file: *const u8, quality: i32) -> bool
+extern "IMG_SaveBMP" save_bmp(surface: *Surface, file: *const u8) -> bool
+extern "IMG_SaveGIF" save_gif(surface: *Surface, file: *const u8) -> bool
+extern "IMG_SaveTGA" save_tga(surface: *Surface, file: *const u8) -> bool

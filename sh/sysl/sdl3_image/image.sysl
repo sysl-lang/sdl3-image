@@ -85,10 +85,9 @@ save_gif(surface: &Surface, path: string) -> bool
     c.save_gif(surface.handle, p.ptr)
 end save_gif
 
-// `rle` turns on run-length encoding, which makes flat artwork much smaller and photographs
-// slightly larger.
-save_tga(surface: &Surface, path: string, rle: bool = true) -> bool
+// SDL_image's `IMG_SaveTGA` takes no options, so neither does this.
+save_tga(surface: &Surface, path: string) -> bool
     val p = cstring(path)
 
-    c.save_tga(surface.handle, p.ptr, rle)
+    c.save_tga(surface.handle, p.ptr)
 end save_tga
